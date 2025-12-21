@@ -60,6 +60,30 @@ Create a "MEOWACC Parody Trading Card" based on the attached image.
 **Output:** The final image should be the flat 2D graphic of the card itself, filling the frame.
 `;
 
+const MEOWACC_SPORTS_PROMPT = `
+Create a "MEOWACC Sports Trading Card" (Kawaii-Athlete Edition) based on the attached image.
+
+**Concept:** 
+Reimagine the subject as a star athlete in a futuristic, cute "Neko Sports League". 
+Think 90s/2000s high-energy sports cards (like Metal Universe or SkyBox) mixed with Hello Kitty/Anime aesthetics.
+
+**Subject Transformation:**
+1.  **Redraw the subject** in an athletic, dynamic pose.
+    -   *Outfit:* Put them in a cute, glossy sports jersey (Pink/Purple/Teal colors). Add sweatbands, visors, or cool sneakers.
+    -   *Action:* If it's a pet, make them look like they are mid-jump or running. If a person, make them look like a pro player.
+2.  **Style:** Glossy 3D vector art, highly saturated, shiny.
+
+**Card Layout & Design:**
+1.  **Background:** EXPLOSIVE Y2K ENERGY. Speed lines, lightning bolts, bursting stars, and abstract geometric shapes.
+2.  **Team Branding:** Invent a funny/cute team name based on the subject (e.g., "The Zoomies", "Cuddle United", "Purrfect Strikers") and display it in a bold, sporty font.
+3.  **Overlay Details:**
+    -   A "ROOKIE CARD" or "MVP" badge in the corner.
+    -   Name plate with metallic texture.
+    -   A subtle holographic texture over the whole image.
+
+**Output:** A single, high-energy sports trading card image. Vertical orientation.
+`;
+
 const generatePokerPrompt = (card: PokerCard) => {
   // Define distinct vibes for each suit to prevent repetitive "static" looking sets
   const suitConfigs = {
@@ -148,6 +172,8 @@ export const generateMeowaccImage = async (
     
     if (mode === 'card') {
       selectedPrompt = MEOWACC_CARD_PROMPT;
+    } else if (mode === 'sports') {
+      selectedPrompt = MEOWACC_SPORTS_PROMPT;
     } else if (mode === 'poker' && pokerCardDetails) {
       selectedPrompt = generatePokerPrompt(pokerCardDetails);
     }

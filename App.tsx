@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Cat, Wand2, Loader2, Info, IdCard, Grip, Sparkles as SparklesIcon } from 'lucide-react';
+import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon } from 'lucide-react';
 import { ImageUpload } from './components/ImageUpload';
 import { ResultView } from './components/ResultView';
 import { PokerResultView } from './components/PokerResultView';
@@ -90,7 +90,7 @@ function App() {
         shouldStopRef.current = false;
         setAppState(AppState.POKER_GENERATING);
       } else {
-        // Standard Processing
+        // Standard, Card, and Sports Processing
         setAppState(AppState.LOADING);
         
         // Create preview of original
@@ -129,6 +129,38 @@ function App() {
     setError(null);
     setActiveRequests(0);
     shouldStopRef.current = false;
+  };
+
+  const getLoadingTitle = () => {
+    switch(mode) {
+      case 'card': return 'Forging Rare Card...';
+      case 'sports': return 'Drafting Rookie MVP...';
+      case 'poker': return 'Shuffling Deck...';
+      default: return 'Creating Digital Art...';
+    }
+  };
+
+  const getLoadingSubtitle = () => {
+    switch(mode) {
+      case 'card': return 'Inventing funny stats and holographic foil...';
+      case 'sports': return 'Applying jersey, sweatbands, and winning spirit...';
+      case 'poker': return 'Dealing the cards...';
+      default: return 'Redrawing your image with maximum neko energy.';
+    }
+  };
+
+  const getFeatureTitle = () => {
+    if (mode === 'card') return 'RPG Stats';
+    if (mode === 'poker') return 'Full Deck';
+    if (mode === 'sports') return 'MVP Status';
+    return 'Neko Charm';
+  };
+
+  const getFeatureDesc = () => {
+    if (mode === 'card') return 'Auto-generated abilities & HP.';
+    if (mode === 'poker') return 'Generates 52 unique playing cards.';
+    if (mode === 'sports') return 'Team jerseys & athletic poses.';
+    return 'Subtle cat ears & whimsy.';
   };
 
   return (
@@ -181,10 +213,21 @@ function App() {
                 <span>Trading Card</span>
               </button>
               <button
+                onClick={() => setMode('sports')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'sports' 
+                    ? 'bg-gradient-to-r from-teal-300 to-blue-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Trophy size={18} />
+                <span>Sports Card</span>
+              </button>
+              <button
                 onClick={() => setMode('poker')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
                   mode === 'poker' 
-                    ? 'bg-gradient-to-r from-blue-300 to-teal-300 text-white shadow-md' 
+                    ? 'bg-gradient-to-r from-blue-300 to-indigo-300 text-white shadow-md' 
                     : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
                 }`}
               >
@@ -208,10 +251,10 @@ function App() {
                    <Loader2 className="w-12 h-12 text-white animate-spin" />
                 </div>
                 <h3 className="text-2xl font-display font-bold text-meow-text mb-2 animate-pulse">
-                  {mode === 'card' ? 'Forging Rare Card...' : 'Creating Digital Art...'}
+                  {getLoadingTitle()}
                 </h3>
                 <p className="text-meow-text/60">
-                  {mode === 'card' ? 'Inventing funny stats and holographic foil...' : 'Redrawing your image with maximum neko energy.'}
+                  {getLoadingSubtitle()}
                 </p>
               </div>
             )}
@@ -249,10 +292,10 @@ function App() {
                    <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100 transition-all hover:-translate-y-1">
                      <div className="text-2xl mb-2">🐱</div>
                      <h4 className="font-bold text-meow-text mb-1">
-                       {mode === 'card' ? 'RPG Stats' : mode === 'poker' ? 'Full Deck' : 'Neko Charm'}
+                       {getFeatureTitle()}
                      </h4>
                      <p className="text-sm text-meow-text/70">
-                       {mode === 'card' ? 'Auto-generated abilities & HP.' : mode === 'poker' ? 'Generates 52 unique playing cards.' : 'Subtle cat ears & whimsy.'}
+                       {getFeatureDesc()}
                      </p>
                    </div>
                    <div className="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 transition-all hover:-translate-y-1">
