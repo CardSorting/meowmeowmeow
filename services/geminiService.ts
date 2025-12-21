@@ -64,17 +64,23 @@ const MEOWACC_SPORTS_PROMPT = `
 Create a "MEOWACC Sports Trading Card" (Kawaii-Athlete Edition) based on the attached image.
 
 **Concept:** 
-Reimagine the subject as a star athlete in a futuristic, cute "Neko Sports League". 
+Visualize the subject *exactly as they are*, but wearing sports gear in a futuristic, cute "Neko Sports League" card.
 Think 90s/2000s high-energy sports cards (like Metal Universe or SkyBox) mixed with Hello Kitty/Anime aesthetics.
 
-**Subject Transformation:**
-1.  **Redraw the subject** in an athletic, dynamic pose.
-    -   *Outfit:* Put them in a cute, glossy sports jersey (Pink/Purple/Teal colors). Add sweatbands, visors, or cool sneakers.
-    -   *Action:* If it's a pet, make them look like they are mid-jump or running. If a person, make them look like a pro player.
-2.  **Style:** Glossy 3D vector art, highly saturated, shiny.
+**Subject Instructions (CRITICAL IDENTITY PRESERVATION):**
+1.  **IDENTITY IS KEY:** You must keep the subject recognizable. 
+    -   If it is a specific cat/dog, **keep their exact fur markings, color patterns, and face shape.**
+    -   If it is a person, keep their facial features and hair style recognizable.
+    -   **DO NOT** turn them into a generic cartoon character. The goal is *stylization*, not replacement.
+
+2.  **Athletic Styling:**
+    -   *Outfit:* Overlay a cute, glossy sports jersey (Pink/Purple/Teal colors) onto the subject. Add sweatbands, visors, or cool sneakers *only if it fits the pose*.
+    -   *Action:* Enhance the energy of the image. If they are sitting, maybe they are "resting on the bench". If moving, emphasize the speed. Do not force a pose that distorts their body too much.
+
+3.  **Art Style:** Glossy 3D vector art, highly saturated, shiny, but keeping the subject's volume and form true to the reference.
 
 **Card Layout & Design:**
-1.  **Background:** EXPLOSIVE Y2K ENERGY. Speed lines, lightning bolts, bursting stars, and abstract geometric shapes.
+1.  **Background:** EXPLOSIVE Y2K ENERGY. Speed lines, lightning bolts, bursting stars, and abstract geometric shapes behind the subject.
 2.  **Team Branding:** Invent a funny/cute team name based on the subject (e.g., "The Zoomies", "Cuddle United", "Purrfect Strikers") and display it in a bold, sporty font.
 3.  **Overlay Details:**
     -   A "ROOKIE CARD" or "MVP" badge in the corner.
