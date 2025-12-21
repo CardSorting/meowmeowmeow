@@ -81,9 +81,9 @@ function App() {
                    <Loader2 className="w-12 h-12 text-white animate-spin" />
                 </div>
                 <h3 className="text-2xl font-display font-bold text-meow-text mb-2 animate-pulse">
-                  Dreaming in Pastel...
+                  Creating Digital Art...
                 </h3>
-                <p className="text-meow-text/60">Applying maximum cozy vibes & neko energy.</p>
+                <p className="text-meow-text/60">Redrawing your image with maximum neko energy.</p>
                 <div className="mt-8 flex gap-2">
                    <span className="inline-block w-3 h-3 rounded-full bg-pink-300 animate-bounce" style={{animationDelay: '0s'}}></span>
                    <span className="inline-block w-3 h-3 rounded-full bg-purple-300 animate-bounce" style={{animationDelay: '0.2s'}}></span>

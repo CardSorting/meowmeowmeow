@@ -1,31 +1,30 @@
 import { GoogleGenAI } from "@google/genai";
 
 const MEOWACC_PROMPT = `
-Reimagine the attached image completely in the "MEOWACC Style". 
-Transform the image into this specific aesthetic:
+Create a complete artistic reimagining of the attached image in the "MEOWACC Style". 
+**IMPORTANT: Do not just filter or color-grade the original. You must totally redraw/render the image as a new piece of digital art.**
 
-MEOWACC style is a playful, kawaii-tech visual language that blends pastel Y2K internet aesthetics with cozy cat-themed charm and modern AI polish.
-It feels like early-2000s web culture reborn through soft gradients, bubbly typography, and expressive neko energy.
+**The Style: MEOWACC (Kawaii-Tech Y2K)**
+Think of this as a blend of early 2000s glossy vector art, soft 3D rendering, and cozy anime aesthetics.
+It should look like a high-quality sticker design or a digital poster from a futuristic, cute internet utopia.
 
-Visuals in MEOWACC style are:
-- Cute but not childish
-- Nostalgic but digitally clean
-- Whimsical, friendly, and emotionally warm
+**Visual Rules:**
+1.  **Medium:** Digital Illustration. Smooth lines, airbrushed coloring, no photorealistic noise.
+2.  **Shapes:** Everything should feel round, soft, and bubbly. 
+3.  **Colors:** Highly saturated pastels. Electric Pinks, Icy Blues, Lavender, Cream.
+4.  **Lighting:** **Soft, diffused glow (bloom).** The main subject should appear to emit a gentle radiance or be backlit by a soft, heavenly light.
+5.  **Backgrounds:** Replace realistic backgrounds with dreamy, abstract Y2K patterns (gradients, clouds, sparkles, floating geometric shapes).
 
-Expect pastel color palettes (pinks, blues, lavenders, creams) that are slightly more saturated and vibrant than typical muted pastels, rounded shapes, soft glow effects, and subtle sparkles or stickers.
+**Transformation Steps:**
+1.  **Subject Re-design:** Take the main subject (person, pet, object) and stylize them heavily. 
+    -   *People:* Turn into soft, stylized characters (smooth skin, slightly larger eyes, glowing hair).
+    -   *Objects:* Make them look like soft toys or glossy 3D icons.
+    -   *Pets:* Make them fluffier, rounder, and more expressive.
+2.  **Catification (Essential):** Add "neko" elements to the subject or surroundings. 
+    -   *Examples:* Cat ear headphones, paw print patterns on clothes, whiskers on cheeks, cat-shaped clouds.
+3.  **Glow & Finish:** Apply a strong, diffused "dreamy bloom" effect specifically around the contours of the main subject to separate them from the background. Add decorative sparkles/stars.
 
-**Crucial MEOWACC Elements:**
-- **Cat Motifs:** Integrate subtle paw prints in the background, small kawaii-style cat faces into patterns or textures, and whisker accents on the main subject or frame.
-- **Atmosphere:** Dreamy, soft focus, with "neko" energy (ears, beans, sleepy expressions) appearing as recurring visual accents rather than just literal mascots.
-
-The overall mood is comfort meets creativity: like browsing a cozy internet shop at midnight.
-
-Instructions:
-1. Keep the main subject and composition of the original image but completely redraw/render it in the MEOWACC style described above.
-2. Apply **vibrant, slightly saturated pastel colors** (rich pinks, bright lavenders, lucid blues). The goal is to make the colors pop and feel lively while maintaining the soft, cozy texture—avoid washing out the image too much.
-3. **Actively incorporate cat-themed details:** Add subtle paw prints floating in the air/background, weave small cat faces into clothing or object patterns, and consider adding delicate whiskers to the subject if appropriate.
-4. Add soft glows, bubbly shapes, and sparkles.
-5. Ensure the result looks like a high-quality digital art piece in this specific style.
+The final result should look like a cohesive piece of digital art, not a photo edit.
 `;
 
 export const generateMeowaccImage = async (base64Image: string, mimeType: string = 'image/jpeg'): Promise<string> => {
