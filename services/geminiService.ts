@@ -20,9 +20,19 @@ It should look like a high-quality sticker design or a digital poster from a fut
     -   *People:* Turn into soft, stylized characters (smooth skin, slightly larger eyes, glowing hair).
     -   *Objects:* Make them look like soft toys or glossy 3D icons.
     -   *Pets:* Make them fluffier, rounder, and more expressive.
-2.  **Catification (Essential):** Add "neko" elements to the subject or surroundings. 
-    -   *Examples:* Cat ear headphones, paw print patterns on clothes, whiskers on cheeks, cat-shaped clouds.
-3.  **Glow & Finish:** Apply a strong, diffused "dreamy bloom" effect specifically around the contours of the main subject to separate them from the background. Add decorative sparkles/stars.
+
+2.  **Catification (Varied & Complementary):** Weave "neko" themes into the artwork without overpowering the subject.
+    -   *Abstract Elements:* Incorporate abstract paw shapes into borders, frames, or background textures.
+    -   *Silhouettes:* Use stylized cat ear silhouettes within abstract background patterns or floating shapes.
+    -   *Accents:* Cat ear headphones, subtle whisker markings on cheeks, or cat-shaped clouds/bokeh.
+    -   *Balance:* Ensure these cat elements serve as decorative framing or texture, complementing the main subject rather than dominating it.
+
+3.  **Digital Stickers & Decals:** Decorate the empty space around the subject with floating kawaii stickers.
+    -   *Motifs:* Tiny stars, pixelated hearts, shiny bubbles, bandaids, and miniature vector cat faces.
+    -   *Vibe:* Mimic the look of a Y2K "Purikura" photo booth or a digital scrapbook.
+    -   *Placement:* Floating loosely around the subject's head or subtly integrated into the background pattern.
+
+4.  **Glow & Finish:** Apply a strong, diffused "dreamy bloom" effect specifically around the contours of the main subject to separate them from the background. Add decorative sparkles/stars.
 
 The final result should look like a cohesive piece of digital art, not a photo edit.
 `;
