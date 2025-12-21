@@ -8,5 +8,18 @@ export enum AppState {
   IDLE = 'IDLE',
   LOADING = 'LOADING',
   SUCCESS = 'SUCCESS',
-  ERROR = 'ERROR'
+  ERROR = 'ERROR',
+  POKER_GENERATING = 'POKER_GENERATING' // Special state for the long process
+}
+
+export type GenerationMode = 'standard' | 'card' | 'poker';
+
+export interface PokerCard {
+  suit: 'Hearts' | 'Diamonds' | 'Clubs' | 'Spades';
+  rank: string; // 2, 3... 10, J, Q, K, A
+  id: string;
+}
+
+export interface GeneratedPokerCard extends PokerCard {
+  imageUrl: string;
 }

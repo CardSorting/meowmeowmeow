@@ -1,36 +1,111 @@
-import React, { useState } from 'react';
-import { Cat, Wand2, Loader2, Info } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Cat, Wand2, Loader2, Info, IdCard, Grip, Sparkles as SparklesIcon } from 'lucide-react';
 import { ImageUpload } from './components/ImageUpload';
 import { ResultView } from './components/ResultView';
+import { PokerResultView } from './components/PokerResultView';
 import { Sparkles } from './components/Sparkles';
 import { CatDecoration } from './components/CatDecoration';
 import { generateMeowaccImage } from './services/geminiService';
 import { fileToBase64 } from './utils/imageUtils';
-import { AppState, GeneratedImage } from './types';
+import { generateFullDeck } from './utils/pokerUtils';
+import { AppState, GeneratedImage, GenerationMode, PokerCard, GeneratedPokerCard } from './types';
 
 function App() {
   const [appState, setAppState] = useState<AppState>(AppState.IDLE);
-  const [result, setResult] = useState<GeneratedImage | null>(null);
+  
+  // Single Image State
+  const [singleResult, setSingleResult] = useState<GeneratedImage | null>(null);
+  
+  // Poker State (Queue & Buffer)
+  const [pokerQueue, setPokerQueue] = useState<PokerCard[]>([]);
+  const [pokerResults, setPokerResults] = useState<GeneratedPokerCard[]>([]);
+  const [totalPokerCards, setTotalPokerCards] = useState(0);
+  const [baseImageForPoker, setBaseImageForPoker] = useState<{data: string, type: string} | null>(null);
+  const [activeRequests, setActiveRequests] = useState(0);
+  
   const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState<GenerationMode>('standard');
+  
+  const shouldStopRef = useRef(false);
+
+  // Queue Processor for Poker
+  useEffect(() => {
+    const processQueue = async () => {
+      // Constraints:
+      // 1. Must be in Poker mode
+      // 2. Queue must have items
+      // 3. Max concurrency of 3 (to avoid rate limits but keep it fast)
+      // 4. Should not be stopped
+      if (mode !== 'poker' || pokerQueue.length === 0 || activeRequests >= 3 || shouldStopRef.current || !baseImageForPoker) {
+        if (pokerQueue.length === 0 && activeRequests === 0 && appState === AppState.POKER_GENERATING) {
+           // All done
+        }
+        return;
+      }
+
+      // Pop card from queue
+      const cardToProcess = pokerQueue[0];
+      const newQueue = pokerQueue.slice(1);
+      
+      setPokerQueue(newQueue);
+      setActiveRequests(prev => prev + 1);
+
+      try {
+        const generatedBase64 = await generateMeowaccImage(
+          baseImageForPoker.data, 
+          baseImageForPoker.type, 
+          'poker',
+          cardToProcess
+        );
+
+        setPokerResults(prev => [...prev, {
+          ...cardToProcess,
+          imageUrl: generatedBase64
+        }]);
+
+      } catch (err) {
+        console.error(`Failed to generate ${cardToProcess.id}`, err);
+        // Optional: Add back to queue or just skip? We'll skip for now to prevent infinite loops.
+      } finally {
+        setActiveRequests(prev => prev - 1);
+      }
+    };
+
+    processQueue();
+  }, [pokerQueue, activeRequests, mode, appState, baseImageForPoker]);
+
 
   const handleImageSelect = async (file: File) => {
     try {
-      setAppState(AppState.LOADING);
       setError(null);
-
-      // Create preview of original
-      const originalUrl = URL.createObjectURL(file);
       const base64 = await fileToBase64(file);
 
-      // Call API
-      const generatedBase64 = await generateMeowaccImage(base64, file.type);
-      
-      setResult({
-        originalUrl,
-        generatedUrl: generatedBase64,
-        timestamp: Date.now()
-      });
-      setAppState(AppState.SUCCESS);
+      if (mode === 'poker') {
+        // Initialize Poker Mode
+        const fullDeck = generateFullDeck();
+        setTotalPokerCards(fullDeck.length);
+        setPokerQueue(fullDeck);
+        setPokerResults([]);
+        setBaseImageForPoker({ data: base64, type: file.type });
+        shouldStopRef.current = false;
+        setAppState(AppState.POKER_GENERATING);
+      } else {
+        // Standard Processing
+        setAppState(AppState.LOADING);
+        
+        // Create preview of original
+        const originalUrl = URL.createObjectURL(file);
+        
+        // Call API
+        const generatedBase64 = await generateMeowaccImage(base64, file.type, mode);
+        
+        setSingleResult({
+          originalUrl,
+          generatedUrl: generatedBase64,
+          timestamp: Date.now()
+        });
+        setAppState(AppState.SUCCESS);
+      }
 
     } catch (err: any) {
       console.error(err);
@@ -39,10 +114,21 @@ function App() {
     }
   };
 
+  const stopPokerGeneration = () => {
+    shouldStopRef.current = true;
+    setPokerQueue([]); // Clear pending
+    // We stay in POKER_GENERATING state but the queue is empty, so user can see partial results
+  };
+
   const resetApp = () => {
     setAppState(AppState.IDLE);
-    setResult(null);
+    setSingleResult(null);
+    setPokerResults([]);
+    setPokerQueue([]);
+    setBaseImageForPoker(null);
     setError(null);
+    setActiveRequests(0);
+    shouldStopRef.current = false;
   };
 
   return (
@@ -52,7 +138,7 @@ function App() {
       <main className="container mx-auto px-4 py-8 md:py-16 relative z-10 max-w-5xl">
         
         {/* Header */}
-        <div className="text-center mb-12 relative">
+        <div className="text-center mb-10 relative">
            <div className="inline-block relative">
              <div className="absolute -top-6 -right-8 animate-bounce-slow">
                 <span className="text-4xl">✨</span>
@@ -68,27 +154,65 @@ function App() {
            </p>
         </div>
 
+        {/* Tab Selection */}
+        {appState === AppState.IDLE && (
+          <div className="flex justify-center mb-8">
+            <div className="bg-white/60 p-1.5 rounded-full flex gap-1 shadow-sm backdrop-blur-sm border border-white/50 overflow-x-auto max-w-full">
+              <button
+                onClick={() => setMode('standard')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'standard' 
+                    ? 'bg-gradient-to-r from-pink-300 to-purple-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Wand2 size={18} />
+                <span>Standard</span>
+              </button>
+              <button
+                onClick={() => setMode('card')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'card' 
+                    ? 'bg-gradient-to-r from-purple-300 to-blue-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <IdCard size={18} />
+                <span>Trading Card</span>
+              </button>
+              <button
+                onClick={() => setMode('poker')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'poker' 
+                    ? 'bg-gradient-to-r from-blue-300 to-teal-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Grip size={18} />
+                <span>Poker Set</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Main Content Card */}
         <div className="relative mx-auto max-w-4xl">
           <CatDecoration />
           
           <div className="glass-panel rounded-[3rem] p-8 md:p-12 shadow-xl shadow-purple-100/50 relative overflow-hidden transition-all duration-500">
             
-            {/* Loading State Overlay */}
+            {/* Loading State Overlay (Standard Only) */}
             {appState === AppState.LOADING && (
               <div className="absolute inset-0 z-50 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center">
                 <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-200 to-blue-200 flex items-center justify-center mb-6 animate-spin-slow">
                    <Loader2 className="w-12 h-12 text-white animate-spin" />
                 </div>
                 <h3 className="text-2xl font-display font-bold text-meow-text mb-2 animate-pulse">
-                  Creating Digital Art...
+                  {mode === 'card' ? 'Forging Rare Card...' : 'Creating Digital Art...'}
                 </h3>
-                <p className="text-meow-text/60">Redrawing your image with maximum neko energy.</p>
-                <div className="mt-8 flex gap-2">
-                   <span className="inline-block w-3 h-3 rounded-full bg-pink-300 animate-bounce" style={{animationDelay: '0s'}}></span>
-                   <span className="inline-block w-3 h-3 rounded-full bg-purple-300 animate-bounce" style={{animationDelay: '0.2s'}}></span>
-                   <span className="inline-block w-3 h-3 rounded-full bg-blue-300 animate-bounce" style={{animationDelay: '0.4s'}}></span>
-                </div>
+                <p className="text-meow-text/60">
+                  {mode === 'card' ? 'Inventing funny stats and holographic foil...' : 'Redrawing your image with maximum neko energy.'}
+                </p>
               </div>
             )}
 
@@ -111,23 +235,27 @@ function App() {
 
             {/* Content Views */}
             {appState === AppState.IDLE && (
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center animate-fade-in">
                 <div className="w-full max-w-xl">
                   <ImageUpload onImageSelect={handleImageSelect} isLoading={false} />
                 </div>
                 
                 <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                   <div className="p-4 rounded-2xl bg-pink-50/50 border border-pink-100">
+                   <div className="p-4 rounded-2xl bg-pink-50/50 border border-pink-100 transition-all hover:-translate-y-1">
                      <div className="text-2xl mb-2">🌸</div>
                      <h4 className="font-bold text-meow-text mb-1">Pastel Palette</h4>
                      <p className="text-sm text-meow-text/70">Soft pinks, blues & creams.</p>
                    </div>
-                   <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100">
+                   <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100 transition-all hover:-translate-y-1">
                      <div className="text-2xl mb-2">🐱</div>
-                     <h4 className="font-bold text-meow-text mb-1">Neko Charm</h4>
-                     <p className="text-sm text-meow-text/70">Subtle cat ears & whimsy.</p>
+                     <h4 className="font-bold text-meow-text mb-1">
+                       {mode === 'card' ? 'RPG Stats' : mode === 'poker' ? 'Full Deck' : 'Neko Charm'}
+                     </h4>
+                     <p className="text-sm text-meow-text/70">
+                       {mode === 'card' ? 'Auto-generated abilities & HP.' : mode === 'poker' ? 'Generates 52 unique playing cards.' : 'Subtle cat ears & whimsy.'}
+                     </p>
                    </div>
-                   <div className="p-4 rounded-2xl bg-blue-50/50 border border-blue-100">
+                   <div className="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 transition-all hover:-translate-y-1">
                      <div className="text-2xl mb-2">✨</div>
                      <h4 className="font-bold text-meow-text mb-1">Y2K Soft</h4>
                      <p className="text-sm text-meow-text/70">Nostalgic digital warmth.</p>
@@ -136,8 +264,19 @@ function App() {
               </div>
             )}
 
-            {appState === AppState.SUCCESS && result && (
-              <ResultView result={result} onReset={resetApp} />
+            {appState === AppState.SUCCESS && singleResult && mode !== 'poker' && (
+              <ResultView result={singleResult} onReset={resetApp} />
+            )}
+
+            {appState === AppState.POKER_GENERATING && (
+              <PokerResultView 
+                results={pokerResults} 
+                queueLength={pokerQueue.length}
+                totalCards={totalPokerCards}
+                isGenerating={pokerQueue.length > 0 && !shouldStopRef.current}
+                onStop={stopPokerGeneration}
+                onReset={resetApp}
+              />
             )}
 
           </div>
