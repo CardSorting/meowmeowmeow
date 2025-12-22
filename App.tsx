@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon } from 'lucide-react';
+import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon, Award } from 'lucide-react';
 import { ImageUpload } from './components/ImageUpload';
 import { ResultView } from './components/ResultView';
 import { PokerResultView } from './components/PokerResultView';
@@ -135,6 +135,7 @@ function App() {
     switch(mode) {
       case 'card': return 'Forging Rare Card...';
       case 'sports': return 'Drafting Rookie MVP...';
+      case 'poster': return 'Designing Senior Poster...';
       case 'poker': return 'Shuffling Deck...';
       default: return 'Creating Digital Art...';
     }
@@ -144,6 +145,7 @@ function App() {
     switch(mode) {
       case 'card': return 'Inventing funny stats and holographic foil...';
       case 'sports': return 'Applying jersey, sweatbands, and winning spirit...';
+      case 'poster': return 'Adding dramatic spotlights and senior text...';
       case 'poker': return 'Dealing the cards...';
       default: return 'Redrawing your image with maximum neko energy.';
     }
@@ -153,6 +155,7 @@ function App() {
     if (mode === 'card') return 'RPG Stats';
     if (mode === 'poker') return 'Full Deck';
     if (mode === 'sports') return 'MVP Status';
+    if (mode === 'poster') return 'Senior Night';
     return 'Neko Charm';
   };
 
@@ -160,6 +163,7 @@ function App() {
     if (mode === 'card') return 'Auto-generated abilities & HP.';
     if (mode === 'poker') return 'Generates 52 unique playing cards.';
     if (mode === 'sports') return 'Team jerseys & athletic poses.';
+    if (mode === 'poster') return 'Dramatic lighting & varsity text.';
     return 'Subtle cat ears & whimsy.';
   };
 
@@ -222,6 +226,17 @@ function App() {
               >
                 <Trophy size={18} />
                 <span>Sports Card</span>
+              </button>
+              <button
+                onClick={() => setMode('poster')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'poster' 
+                    ? 'bg-gradient-to-r from-yellow-300 to-orange-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Award size={18} />
+                <span>Poster</span>
               </button>
               <button
                 onClick={() => setMode('poker')}

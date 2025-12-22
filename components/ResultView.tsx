@@ -19,36 +19,36 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onReset }) => {
 
   return (
     <div className="w-full flex flex-col gap-8 animate-fade-in">
-      <div className="flex flex-col md:flex-row gap-6 items-stretch justify-center">
+      <div className="flex flex-col md:flex-row gap-6 items-start justify-center">
         
         {/* Original */}
-        <div className="flex-1 flex flex-col gap-3 group">
+        <div className="flex-1 flex flex-col gap-3 group w-full">
           <div className="font-display font-bold text-center text-meow-text text-lg flex items-center justify-center gap-2">
             <span className="bg-white/50 px-3 py-1 rounded-full text-sm">Original</span>
           </div>
-          <div className="relative aspect-square rounded-3xl overflow-hidden glass-panel shadow-sm p-2 group-hover:scale-[1.02] transition-transform duration-300">
+          <div className="relative rounded-3xl overflow-hidden glass-panel shadow-sm p-2 group-hover:scale-[1.02] transition-transform duration-300">
             <img 
               src={result.originalUrl} 
               alt="Original" 
-              className="w-full h-full object-cover rounded-2xl" 
+              className="w-full h-auto rounded-2xl max-h-[70vh] object-contain mx-auto" 
             />
           </div>
         </div>
 
-        <div className="flex items-center justify-center text-purple-300 md:rotate-0 rotate-90">
+        <div className="flex items-center justify-center text-purple-300 md:rotate-0 rotate-90 self-center">
             <ArrowRight className="w-8 h-8 md:w-12 md:h-12 animate-pulse" />
         </div>
 
         {/* Generated */}
-        <div className="flex-1 flex flex-col gap-3 group">
+        <div className="flex-1 flex flex-col gap-3 group w-full">
           <div className="font-display font-bold text-center text-pink-500 text-lg flex items-center justify-center gap-2">
              <span className="bg-pink-100 px-3 py-1 rounded-full text-sm shadow-sm border border-pink-200">✨ MEOWACC ✨</span>
           </div>
-          <div className="relative aspect-square rounded-3xl overflow-hidden glass-panel kawaii-shadow border-pink-200 p-2 group-hover:scale-[1.02] transition-transform duration-300 bg-gradient-to-br from-pink-50 to-purple-50">
+          <div className="relative rounded-3xl overflow-hidden glass-panel kawaii-shadow border-pink-200 p-2 group-hover:scale-[1.02] transition-transform duration-300 bg-gradient-to-br from-pink-50 to-purple-50">
             <img 
               src={result.generatedUrl} 
               alt="Meowacc Transformation" 
-              className="w-full h-full object-cover rounded-2xl" 
+              className="w-full h-auto rounded-2xl max-h-[70vh] object-contain mx-auto" 
             />
           </div>
         </div>

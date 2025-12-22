@@ -85,6 +85,33 @@ Create a "MEOWACC Sports Trading Card" based on the attached image.
 **Output:** A vertical, high-energy sports trading card image.
 `;
 
+const MEOWACC_POSTER_PROMPT = `
+Create a "Senior Athlete Tribute Poster" in the MEOWACC Style.
+
+**Concept:** 
+A dramatic, high-contrast "Senior Night" style poster, commonly seen in high school or college sports, but reimagined in a futuristic, cute, glossy aesthetic.
+
+**1. The Star (Subject):**
+-   **Visuals:** Render the subject (person or pet) in high-definition, glossy vector art style.
+-   **Identity:** Preserve facial features and key physical traits strictly.
+-   **Lighting:** Apply "Hero Lighting" — strong rim light (backlighting) to separate them from the background, as if standing in a stadium spotlight.
+-   **Pose:** Make the subject look stoic, proud, or heroic.
+
+**2. The Poster Elements:**
+-   **Typography:** Large, bold, sporty text overlaid behind or in front of the subject. 
+-   **Background:** 
+    -   Smoky, atmospheric background (like fog on a field).
+    -   "School Spirit" elements: Floating confetti, streamers, or team flags, but in pastel Meowacc colors (Pink, Teal, Lavender).
+    -   Stadium lights glowing in the distance.
+
+**3. The Vibe:**
+-   Sentimental yet Hype.
+-   "End of an Era" greatness.
+-   Glossy magazine cover quality.
+
+**Output:** A vertical digital poster design.
+`;
+
 const generatePokerPrompt = (card: PokerCard) => {
   // Define distinct vibes for each suit to prevent repetitive "static" looking sets
   const suitConfigs = {
@@ -175,6 +202,8 @@ export const generateMeowaccImage = async (
       selectedPrompt = MEOWACC_CARD_PROMPT;
     } else if (mode === 'sports') {
       selectedPrompt = MEOWACC_SPORTS_PROMPT;
+    } else if (mode === 'poster') {
+      selectedPrompt = MEOWACC_POSTER_PROMPT;
     } else if (mode === 'poker' && pokerCardDetails) {
       selectedPrompt = generatePokerPrompt(pokerCardDetails);
     }
