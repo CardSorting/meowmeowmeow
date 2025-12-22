@@ -86,28 +86,27 @@ Create a "MEOWACC Sports Trading Card" based on the attached image.
 `;
 
 const MEOWACC_POSTER_PROMPT = `
-Create a "Senior Athlete Tribute Poster" in the MEOWACC Style.
+Create a "Hype Athlete Poster" in the MEOWACC Style based on the attached image.
 
-**Concept:** 
-A dramatic, high-contrast "Senior Night" style poster, commonly seen in high school or college sports, but reimagined in a futuristic, cute, glossy aesthetic.
+**CRITICAL: PRESERVE THE SUBJECT AND POSE.**
+- You must NOT generate a random character. Use the exact person/pet in the image.
+- **Do NOT change the pose.** If they are sitting, they stay sitting. If they are holding something, they keep holding it.
+- **Goal:** Make the *existing* photo look like a high-budget digital art poster, not a completely new drawing.
 
-**1. The Star (Subject):**
--   **Visuals:** Render the subject (person or pet) in high-definition, glossy vector art style.
--   **Identity:** Preserve facial features and key physical traits strictly.
--   **Lighting:** Apply "Hero Lighting" — strong rim light (backlighting) to separate them from the background, as if standing in a stadium spotlight.
--   **Pose:** Make the subject look stoic, proud, or heroic.
+**1. The Style (Digital Art Polish):**
+- **Medium:** Treat this as a high-end "Paint Over". Keep the original structure but smooth out the textures to look like vector art/glossy 3D.
+- **Face/Features:** Keep facial features strict. Do not anime-ify the face too much. Just smooth the skin and brighten the eyes.
+- **Lighting:** Add dramatic "Hero Lighting" (rim lights, backlighting) to separate the subject from the background.
 
-**2. The Poster Elements:**
--   **Typography:** Large, bold, sporty text overlaid behind or in front of the subject. 
--   **Background:** 
-    -   Smoky, atmospheric background (like fog on a field).
-    -   "School Spirit" elements: Floating confetti, streamers, or team flags, but in pastel Meowacc colors (Pink, Teal, Lavender).
-    -   Stadium lights glowing in the distance.
+**2. Poster Elements:**
+- **Background:** Replace the background with a dramatic, atmospheric scene (Stadium lights, smoke, confetti, or abstract rays of light).
+- **Typography:** Add dynamic, large text behind or around the subject.
+    - **Allowed Words:** "MVP", "LEGEND", "ICON", "THE GOAT", or the name of the sport (e.g. "TENNIS", "GAMING").
+    - **FORBIDDEN:** Do NOT use the word "Senior".
 
 **3. The Vibe:**
--   Sentimental yet Hype.
--   "End of an Era" greatness.
--   Glossy magazine cover quality.
+-   Epic, Cool, Glossy.
+-   Like a magazine cover or a video game cover art.
 
 **Output:** A vertical digital poster design.
 `;
