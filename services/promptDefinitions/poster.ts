@@ -1,28 +1,34 @@
 export const MEOWACC_POSTER_PROMPT = `
-Create a "High-Impact Tribute Poster" in the MEOWACC Style based on the attached image.
+Create a "Stadium Superstar" Tribute Poster in the MEOWACC Style based on the attached image.
 
-**The Goal:**
-Transform the subject into the star of a dynamic, high-energy digital poster.
-The vibe is "Varsity Hero meets Y2K Dreamscape."
+**The Concept:**
+Capture the exact moment of "The Big Win" in a massive, futuristic pastel arena. 
+Imagine the subject is being broadcast on a 50-foot Jumbotron while confetti rains down.
 
-**1. Composition & Energy (Dynamic!):**
--   **Explosive Background:** Instead of a static backdrop, create a sense of bursting energy. Use "shattered glass" effects, diagonal speed lines, and halftone dot patterns behind the subject.
--   **The Cutout:** The subject should pop off the screen with a thick, sticker-like white or neon outline.
--   **Perspective:** Framing should feel epic—if possible, adjust the angle to look up at the subject (hero viewing angle).
+**1. The Atmosphere (The Pastel Arena):**
+-   **Setting:** A vast, blurred stadium background. instead of concrete and steel, think translucent polycarbonate, glowing neon arches, and soft clouds.
+-   **Lighting:** "Stadium Floodlights" but make them dreamy—bright beams of Cyan, Magenta, and White cutting through the air (God Rays).
+-   **The Crowd:** Do NOT render realistic people. Represent the crowd as a sea of out-of-focus "light sticks" or glowing bokeh dots, creating a hype atmosphere without creepy faces.
 
-**2. Typography (Bold & Independent):**
--   **CRITICAL:** Do NOT try to read or transform small text from the original image (like logos on shirts) into the main title.
--   **Main Title:** Generate a MASSIVE, 3D chrome or liquid-metal title at the bottom.
--   **Text Content:** Use powerful generic terms like "LEGEND", "ICON", "MVP", or "STAR".
--   **Style:** Heavy, wide fonts with deep drop shadows and neon outer glows.
+**2. The Subject (The Main Event):**
+-   **Camera Angle:** Low-angle shot (looking up at the hero) to make them look larger than life.
+-   **Stylization:** High-gloss, 3D-rendered look (like a high-end collectible figurine).
+-   **Rim Light:** A hard, bright edge-light (white or yellow) around the subject to separate them from the busy background.
 
-**3. MEOWACC Aesthetics:**
--   **Contrast:** High contrast between the subject (bright, glowing, pastel) and the background (deep saturated purple/blue/black).
--   **Details:** Add floating "debris" that is cute: 3D stars, hearts, and bubbles caught in the "explosion" of the background.
+**3. Dynamic Elements (Movement & Hype):**
+-   **Confetti Rain:** Fill the air with falling foil confetti (squares, stars, and hearts).
+-   **Fog/Smoke:** Low-hanging "dry ice" fog at the bottom to blend the subject into the text.
+-   **Speed Lines:** Subtle radial blur on the edges to focus the eye on the center.
 
-**4. Rendering:**
--   Smooth, glossy, airbrushed finish.
--   No photorealistic noise; keep it illustrative and clean.
+**4. Typography (The Title Card):**
+-   **Content:** Generate a generic hype word like "CHAMPION", "ALL-STAR", "MVP", or "ICON" at the bottom.
+-   **Style:** Massive, blocky, metallic 3D letters that look like they are made of chrome or polished gold.
+-   **Effect:** The text should look heavy and grounded, anchoring the floating elements.
 
-**Output:** A vertical poster design that looks like a high-budget e-sports achievement screen or a senior night vinyl banner.
+**5. The MEOWACC Filter:**
+-   Even though it's a "Sports/Stadium" vibe, keep the palette strictly **Pastel & Neon**.
+-   Pink shadows, Blue highlights, Lavender fog.
+-   No gritty dirt or mud—everything is shiny and clean.
+
+**Output:** A vertical poster that feels loud, expensive, and adorable all at once.
 `;
