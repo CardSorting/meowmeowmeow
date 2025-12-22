@@ -61,33 +61,28 @@ Create a "MEOWACC Parody Trading Card" based on the attached image.
 `;
 
 const MEOWACC_SPORTS_PROMPT = `
-Create a "MEOWACC Sports Trading Card" (Kawaii-Athlete Edition) based on the attached image.
+Create a "MEOWACC Sports Trading Card" based on the attached image.
 
-**Concept:** 
-Visualize the subject *exactly as they are*, but wearing sports gear in a futuristic, cute "Neko Sports League" card.
-Think 90s/2000s high-energy sports cards (like Metal Universe or SkyBox) mixed with Hello Kitty/Anime aesthetics.
+**CRITICAL INSTRUCTION: MATCH THE ACTUAL SPORT/ACTIVITY.**
+1.  **Analyze the image:** Identify the specific sport, activity, or equipment present (e.g., Tennis, Karate, Skateboarding, Gaming, or just sitting).
+2.  **Theme the card around THIS activity.** Do not force a generic "running/jersey" theme if the subject is doing something specific.
 
-**Subject Instructions (CRITICAL IDENTITY PRESERVATION):**
-1.  **IDENTITY IS KEY:** You must keep the subject recognizable. 
-    -   If it is a specific cat/dog, **keep their exact fur markings, color patterns, and face shape.**
-    -   If it is a person, keep their facial features and hair style recognizable.
-    -   **DO NOT** turn them into a generic cartoon character. The goal is *stylization*, not replacement.
+**1. The Subject (Stylized Enhancement):**
+   - **Identity:** Keep the subject's face, hair, and breed strictly recognizable.
+   - **Gear Preservation:** If they are holding a racket, bat, controller, or wearing a Gi/Helmet, **KEEP IT**.
+   - **Stylization:** Render the subject and their *existing gear* in the "Meowacc" style (Glossy, 3D Vector, Kawaii). Make the equipment look high-tech or cute.
+   - **Fallback:** *Only* if no specific sport is visible, dress them in a cute, glossy team jersey.
 
-2.  **Athletic Styling:**
-    -   *Outfit:* Overlay a cute, glossy sports jersey (Pink/Purple/Teal colors) onto the subject. Add sweatbands, visors, or cool sneakers *only if it fits the pose*.
-    -   *Action:* Enhance the energy of the image. If they are sitting, maybe they are "resting on the bench". If moving, emphasize the speed. Do not force a pose that distorts their body too much.
+**2. The Action (Epic-ify):**
+   - **Pose:** Use the **current pose** from the image as the foundation.
+   - **Enhance:** Make the pose feel more "impactful" by adding speed lines, energy auras, or "whoosh" effects around their movement.
+   - **Vibe:** Like a "Super Rare" holographic card pull.
 
-3.  **Art Style:** Glossy 3D vector art, highly saturated, shiny, but keeping the subject's volume and form true to the reference.
+**3. Card Design:**
+   - **Background:** An explosive, high-energy version of the *relevant* environment (e.g., if tennis -> Neon Tennis Court; if swimming -> Cyber Pool).
+   - **Overlays:** Sports card typography (Stats, Team Name, "ROOKIE" stamp).
 
-**Card Layout & Design:**
-1.  **Background:** EXPLOSIVE Y2K ENERGY. Speed lines, lightning bolts, bursting stars, and abstract geometric shapes behind the subject.
-2.  **Team Branding:** Invent a funny/cute team name based on the subject (e.g., "The Zoomies", "Cuddle United", "Purrfect Strikers") and display it in a bold, sporty font.
-3.  **Overlay Details:**
-    -   A "ROOKIE CARD" or "MVP" badge in the corner.
-    -   Name plate with metallic texture.
-    -   A subtle holographic texture over the whole image.
-
-**Output:** A single, high-energy sports trading card image. Vertical orientation.
+**Output:** A vertical, high-energy sports trading card image.
 `;
 
 const generatePokerPrompt = (card: PokerCard) => {
