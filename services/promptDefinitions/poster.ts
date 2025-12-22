@@ -1,35 +1,28 @@
 export const MEOWACC_POSTER_PROMPT = `
-Create a "Senior Tribute Banner" in the MEOWACC Style based on the attached image.
+Create a "High-Impact Tribute Poster" in the MEOWACC Style based on the attached image.
 
 **The Goal:**
-Recreate the specific aesthetic of a high school or college "Senior Night" vinyl banner—the kind hung on fences or gym walls to honor a graduating legend.
-**Crucial:** Do not treat the subject as just an athlete. They are a "Campus Icon" or "Local Legend" regardless of their pose.
+Transform the subject into the star of a dynamic, high-energy digital poster.
+The vibe is "Varsity Hero meets Y2K Dreamscape."
 
-**Visual Ingredients:**
+**1. Composition & Energy (Dynamic!):**
+-   **Explosive Background:** Instead of a static backdrop, create a sense of bursting energy. Use "shattered glass" effects, diagonal speed lines, and halftone dot patterns behind the subject.
+-   **The Cutout:** The subject should pop off the screen with a thick, sticker-like white or neon outline.
+-   **Perspective:** Framing should feel epic—if possible, adjust the angle to look up at the subject (hero viewing angle).
 
-1.  **The Cutout (The Subject):**
-    -   Extract the subject from their original environment.
-    -   Place them front-and-center with a sharp, clean outline (like a high-quality sticker or decal).
-    -   **Lighting:** Apply heavy "Rim Lighting" (backlighting) in neon pink or electric blue to separate them from the dark background.
-    -   **Rendering:** Keep the subject cute/smooth (MEOWACC style) but give them a "determined" or "stoic" expression suitable for a tribute.
+**2. Typography (Bold & Independent):**
+-   **CRITICAL:** Do NOT try to read or transform small text from the original image (like logos on shirts) into the main title.
+-   **Main Title:** Generate a MASSIVE, 3D chrome or liquid-metal title at the bottom.
+-   **Text Content:** Use powerful generic terms like "LEGEND", "ICON", "MVP", or "STAR".
+-   **Style:** Heavy, wide fonts with deep drop shadows and neon outer glows.
 
-2.  **The Background (The Grunge-Glam):**
-    -   **Texture:** Use a "Dark Grunge" base (brushed metal, concrete, or dark mesh) but tint it with deep purples or midnight blues.
-    -   **Atmosphere:** Add volumetric smoke/fog swirling behind the subject.
-    -   **Accents:** Sharp geometric shards, light flares, or "speed streaks" behind the subject to create depth.
+**3. MEOWACC Aesthetics:**
+-   **Contrast:** High contrast between the subject (bright, glowing, pastel) and the background (deep saturated purple/blue/black).
+-   **Details:** Add floating "debris" that is cute: 3D stars, hearts, and bubbles caught in the "explosion" of the background.
 
-3.  **Typography (The Nameplate):**
-    -   **Placement:** A massive, heavy font anchored at the bottom of the banner.
-    -   **Style:** Varsity Block, Metallic 3D, or Chrome-plated letters.
-    -   **Content:**
-        -   If text is visible on clothes/background in the source, **use that text** as the main title.
-        -   If NO text is visible, use: "SENIOR", "ICON", or "LEGEND".
-    -   **Effect:** Add an outer glow or drop shadow to the text to make it pop off the banner.
+**4. Rendering:**
+-   Smooth, glossy, airbrushed finish.
+-   No photorealistic noise; keep it illustrative and clean.
 
-**The MEOWACC Twist:**
--   While the *composition* is "Tough Senior Banner", the *content* is "Soft & Cute".
--   The smoke isn't scary; it's sparkly.
--   The grunge isn't dirty; it's textured digital noise.
-
-**Output:** A high-impact vertical banner that looks like it belongs on a stadium fence, celebrating the coolness of the subject.
+**Output:** A vertical poster design that looks like a high-budget e-sports achievement screen or a senior night vinyl banner.
 `;
