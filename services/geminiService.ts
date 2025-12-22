@@ -4,7 +4,8 @@ import {
   MEOWACC_PROMPT, 
   MEOWACC_CARD_PROMPT, 
   MEOWACC_SPORTS_PROMPT, 
-  MEOWACC_POSTER_PROMPT, 
+  MEOWACC_POSTER_PROMPT,
+  MEOWACC_ENSEMBLE_PROMPT,
   generatePokerPrompt 
 } from "./prompts";
 
@@ -28,6 +29,8 @@ export const generateMeowaccImage = async (
       selectedPrompt = MEOWACC_SPORTS_PROMPT;
     } else if (mode === 'poster') {
       selectedPrompt = MEOWACC_POSTER_PROMPT;
+    } else if (mode === 'ensemble') {
+      selectedPrompt = MEOWACC_ENSEMBLE_PROMPT;
     } else if (mode === 'poker' && pokerCardDetails) {
       selectedPrompt = generatePokerPrompt(pokerCardDetails);
     }
