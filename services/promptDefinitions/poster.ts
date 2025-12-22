@@ -1,18 +1,30 @@
 export const MEOWACC_POSTER_PROMPT = `
-Create a "Hype Athlete Poster" in the MEOWACC Style based on the attached image.
+Create a "Heroic Spotlight Banner" in the MEOWACC Style based on the attached image.
 
-**CRITICAL RULE: PRESERVE ORIGINAL TEXT & DETAILS.**
-1. **Existing Text:** If the original image contains ANY text (e.g., on a shirt/jersey, a scoreboard, a banner, or a sign), **YOU MUST KEEP THAT EXACT TEXT**. 
-   - Stylize the font to look glossy and cool, but do **NOT** change the words or numbers. 
-   - Do **NOT** remove it.
-   - Do **NOT** cover it up with new text.
-2. **Subject Identity:** Keep the person/pet looking exactly like themselves. Do not change their pose or clothing.
-3. **No New Text:** Do **NOT** add random words like "Senior", "MVP", or "Legend" UNLESS the image is completely devoid of text. The focus is on polishing what is already there.
+**The Vibe:**
+Think of those vinyl banners hung up to celebrate a "Senior" or a "Star" individual. 
+It should be heroic, dramatic, and commemorative.
+**Do not assume the subject is an athlete.** Treat them as a "Legend" or "Icon" regardless of what they are doing (sitting, gaming, posing).
 
-**The Aesthetic (MEOWACC Polish):**
-- **Vibe:** High-budget digital illustration / Video Game Cover Art.
-- **Visuals:** Smooth out the pixels into vector-like curves. Add bloom lighting and glossy textures.
-- **Environment:** Enhancing the current environment to look more "epic" (e.g., add glow, smoke, or sparkles), but keep the context of the scene.
+**Visual Style (The Banner Look):**
+1.  **Subject Focus:** Isolate the subject (cutout style) and place them centrally. Apply a "Rim Light" (strong backlighting) to make them pop against the background.
+2.  **Background:** Dynamic graphic design. Use deep, rich colors (Navy, Maroon, Black, Deep Purple) with overlay textures like:
+    -   Smoke / Fog
+    -   Light Rays / Spotlights
+    -   Subtle halftone patterns or digital noise
+    -   Metallic textures
+3.  **Typography (Crucial):**
+    -   If there is **ANY** text on the subject's clothing or in the image, transform it into a **High-Impact Title Graphic**.
+    -   Make the text look like a "Nameplate" or "Team Banner" at the bottom or top.
+    -   Font style: Bold, Glossy, Metallic, or Varsity.
+    -   **Preserve the text content exactly.** Do not change spelling.
 
-**Output:** A vertical digital poster where the original text is the star of the show, just made to look cooler.
+**MEOWACC Polish:**
+-   Even though the layout is bold/heroic, keep the *rendering* in the MEOWACC style:
+    -   Smooth vector-like skin/fur.
+    -   Slightly larger eyes (if applicable).
+    -   Bloom/Glow effects.
+    -   Pastel highlights on the edges.
+
+**Output:** A vertical digital banner that makes the subject look like the main character of a heroic story.
 `;
