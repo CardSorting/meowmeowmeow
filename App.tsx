@@ -1,5 +1,6 @@
+
 import React, { useState, useEffect, useRef } from 'react';
-import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon, Award, Users, Layout, Moon, Play } from 'lucide-react';
+import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon, Award, Users, Layout, Moon, Play, MessageSquareQuote, Zap, Gem } from 'lucide-react';
 import { ImageUpload } from './components/ImageUpload';
 import { ResultView } from './components/ResultView';
 import { PokerResultView } from './components/PokerResultView';
@@ -135,10 +136,13 @@ function App() {
     switch(mode) {
       case 'card': return 'Forging Rare Card...';
       case 'sports': return 'Drafting Rookie MVP...';
+      case 'sports_pro': return 'Engineering Pro Card...';
+      case 'fifa': return 'Scouting Elite Talent...';
       case 'poster': return 'Designing Senior Poster...';
       case 'ensemble': return 'Assembling the Squad...';
       case 'comic': return 'Inking Comic Panels...';
       case 'tarot': return 'Consulting the Arcana...';
+      case 'meowd': return 'Starting the Invasion...';
       case 'poker_single': return 'Dealing your Card...';
       case 'poker': return 'Shuffling Full Deck...';
       default: return 'Creating Digital Art...';
@@ -149,10 +153,13 @@ function App() {
     switch(mode) {
       case 'card': return 'Inventing funny stats and holographic foil...';
       case 'sports': return 'Applying jersey, sweatbands, and winning spirit...';
+      case 'sports_pro': return 'Breaking the frame with elite layered plaque design...';
+      case 'fifa': return 'Polishing candy-resin crystals and calculating 99 stats...';
       case 'poster': return 'Adding dramatic spotlights and senior text...';
       case 'ensemble': return 'Cloning your subject into a heroic power pyramid...';
       case 'comic': return 'Mixing 2D lines with 3D renders for a unique story...';
       case 'tarot': return 'Reading your destiny in pastel and gold...';
+      case 'meowd': return 'Turning your furniture into words and everyone into smiles...';
       case 'poker_single': return 'Assigning a random suit and rank...';
       case 'poker': return 'Processing 52 cards... this will take a while!';
       default: return 'Redrawing your image with maximum neko energy.';
@@ -163,10 +170,13 @@ function App() {
     if (mode === 'card') return 'RPG Stats';
     if (mode === 'poker' || mode === 'poker_single') return 'Poker Suit';
     if (mode === 'sports') return 'MVP Status';
+    if (mode === 'sports_pro') return 'Pro Tier';
+    if (mode === 'fifa') return 'Elite Futbol';
     if (mode === 'poster') return 'Senior Night';
     if (mode === 'ensemble') return 'Hero Montage';
     if (mode === 'comic') return 'Comic Strip';
     if (mode === 'tarot') return 'Daily Arcana';
+    if (mode === 'meowd') return 'MEOW Invasion';
     return 'Neko Charm';
   };
 
@@ -175,10 +185,13 @@ function App() {
     if (mode === 'poker') return 'Full 52-card collection.';
     if (mode === 'poker_single') return 'One random playing card.';
     if (mode === 'sports') return 'Team jerseys & athletic poses.';
+    if (mode === 'sports_pro') return 'Premium frame-breaking depth.';
+    if (mode === 'fifa') return 'Ultra-premium crystal geometry.';
     if (mode === 'poster') return 'Dramatic lighting & varsity text.';
     if (mode === 'ensemble') return 'Epic multi-pose composition.';
     if (mode === 'comic') return 'Mixed 2D/3D action sequences.';
     if (mode === 'tarot') return 'Random Major Arcana reading.';
+    if (mode === 'meowd') return 'Typographic object transformations.';
     return 'Subtle cat ears & whimsy.';
   };
 
@@ -219,6 +232,39 @@ function App() {
               >
                 <Wand2 size={18} />
                 <span>Standard</span>
+              </button>
+              <button
+                onClick={() => setMode('meowd')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'meowd' 
+                    ? 'bg-gradient-to-r from-pink-400 to-orange-400 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <MessageSquareQuote size={18} />
+                <span>Meow'd</span>
+              </button>
+              <button
+                onClick={() => setMode('fifa')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'fifa' 
+                    ? 'bg-gradient-to-r from-yellow-400 to-amber-400 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Gem size={18} />
+                <span>Elite Futbol</span>
+              </button>
+              <button
+                onClick={() => setMode('sports_pro')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'sports_pro' 
+                    ? 'bg-gradient-to-r from-indigo-500 to-blue-500 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Zap size={18} />
+                <span>Sports Pro</span>
               </button>
               <button
                 onClick={() => setMode('card')}

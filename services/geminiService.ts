@@ -1,13 +1,17 @@
+
 import { GoogleGenAI } from "@google/genai";
 import { GenerationMode, PokerCard } from "../types";
 import { 
   MEOWACC_PROMPT, 
   MEOWACC_CARD_PROMPT, 
   MEOWACC_SPORTS_PROMPT, 
+  MEOWACC_SPORTS_PRO_PROMPT,
+  MEOWACC_FIFA_PROMPT,
   MEOWACC_POSTER_PROMPT,
   MEOWACC_ENSEMBLE_PROMPT,
   MEOWACC_COMIC_PROMPT,
   MEOWACC_TAROT_PROMPT,
+  MEOWACC_MEOWD_PROMPT,
   generatePokerPrompt 
 } from "./prompts";
 
@@ -29,6 +33,10 @@ export const generateMeowaccImage = async (
       selectedPrompt = MEOWACC_CARD_PROMPT;
     } else if (mode === 'sports') {
       selectedPrompt = MEOWACC_SPORTS_PROMPT;
+    } else if (mode === 'sports_pro') {
+      selectedPrompt = MEOWACC_SPORTS_PRO_PROMPT;
+    } else if (mode === 'fifa') {
+      selectedPrompt = MEOWACC_FIFA_PROMPT;
     } else if (mode === 'poster') {
       selectedPrompt = MEOWACC_POSTER_PROMPT;
     } else if (mode === 'ensemble') {
@@ -37,6 +45,8 @@ export const generateMeowaccImage = async (
       selectedPrompt = MEOWACC_COMIC_PROMPT;
     } else if (mode === 'tarot') {
       selectedPrompt = MEOWACC_TAROT_PROMPT(extraData as string);
+    } else if (mode === 'meowd') {
+      selectedPrompt = MEOWACC_MEOWD_PROMPT;
     } else if ((mode === 'poker' || mode === 'poker_single') && extraData) {
       selectedPrompt = generatePokerPrompt(extraData as PokerCard);
     }

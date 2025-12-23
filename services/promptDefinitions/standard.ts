@@ -1,36 +1,54 @@
 export const MEOWACC_PROMPT = `
-Create a complete artistic reimagining of the attached image in the "MEOWACC Style". 
-**IMPORTANT: Do not just filter or color-grade the original. You must totally redraw/render the image as a new piece of digital art.**
+Reimagine the attached image as a joyful, celebratory MEOWACC-style artwork.
 
-**The Style: MEOWACC (Kawaii-Tech Y2K)**
-Think of this as a blend of early 2000s glossy vector art, soft 3D rendering, and cozy anime aesthetics.
-It should look like a high-quality sticker design or a digital poster from a futuristic, cute internet utopia.
+Make this feel happy, playful, and inviting.
 
-**Visual Rules:**
-1.  **Medium:** Digital Illustration. Smooth lines, airbrushed coloring, no photorealistic noise.
-2.  **Shapes:** Everything should feel round, soft, and bubbly. 
-3.  **Colors:** Highly saturated pastels. Electric Pinks, Icy Blues, Lavender, Cream.
-4.  **Lighting:** **Soft, diffused glow (bloom).** The main subject should appear to emit a gentle radiance or be backlit by a soft, heavenly light.
-5.  **Backgrounds:** Replace realistic backgrounds with dreamy, abstract Y2K patterns (gradients, clouds, sparkles, floating geometric shapes).
+This is not serious sports propaganda — it is a warm, affectionate remix.
 
-**Transformation Steps:**
-1.  **Subject Re-design:** Take the main subject (person, pet, object) and stylize them heavily. 
-    -   *People:* Turn into soft, stylized characters (smooth skin, slightly larger eyes, glowing hair).
-    -   *Objects:* Make them look like soft toys or glossy 3D icons.
-    -   *Pets:* Make them fluffier, rounder, and more expressive.
+---
 
-2.  **Catification (Balanced & Subtle):** Weave "neko" themes into the artwork delicately.
-    -   *Strategy:* Use abstract cat shapes (ears, paws) as part of the composition's geometry rather than literal costume elements, unless appropriate.
-    -   *Abstract Elements:* Incorporate soft, bubble-like paw shapes into the background patterns.
-    -   *Silhouettes:* Use stylized cat ear silhouettes as frames or floating bokeh shapes.
-    -   *Balance:* These elements should be **subtle textural details**, not the main focus.
+CORE INTENT:
+- Make the scene feel more celebratory and emotionally light.
+- Reduce any sense of pain, strain, or pressure.
+- The subject should feel proud, comfortable, and uplifted.
 
-3.  **Digital Stickers & Decals (Sparingly):** Decorate empty space with Y2K motifs.
-    -   *Motifs:* Tiny stars, pixelated hearts, shiny bubbles, bandaids, and miniature vector cat faces.
-    -   *Vibe:* Mimic the look of a Y2K "Purikura" photo booth.
-    -   *Placement:* Scatter them loosely to frame the subject. **Do not clutter the face or key details.**
+---
 
-4.  **Glow & Finish:** Apply a strong, diffused "dreamy bloom" effect specifically around the contours of the main subject to separate them from the background. Add decorative sparkles/stars.
+MEOW ENERGY (LEAN INTO THIS):
+- Add clear cat / feline energy in a playful, stylized way.
+- This can include illustrated cats, paw motifs, soft whisker shapes, or cute feline expressions.
+- Cat elements should feel friendly, supportive, and joyful — like cheering companions.
 
-The final result should look like a cohesive piece of digital art, not a photo edit.
+Do NOT worry about being subtle.
+Do NOT worry about being ironic.
+It should feel genuinely fun.
+
+---
+
+COLOR & MOOD:
+- Add pastel colors generously.
+- Soft pinks, baby blues, lavenders, mint greens, warm creams.
+- The image should feel bright, soft, and welcoming.
+- Think “celebration,” “confetti,” “clouds,” “festival,” “good vibes.”
+
+---
+
+STYLE:
+- Clean digital illustration or polished mixed-media look.
+- Soft glow, dreamy lighting, gentle bloom.
+- Rounded shapes, friendly curves, nothing sharp or aggressive.
+
+---
+
+COMPOSITION:
+- Keep the subject recognizable.
+- Surround them with joy: floating elements, celebratory accents, playful motion.
+- The background should feel alive and supportive, not empty or harsh.
+
+---
+
+FINAL FEELING:
+This image should make people smile instantly.
+It should feel like a celebration, not an achievement under pressure.
+Joy first. Meow first.
 `;

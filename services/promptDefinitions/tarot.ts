@@ -1,28 +1,28 @@
 export const MEOWACC_TAROT_PROMPT = (cardName: string) => `
 Create a "Mystic MEOWACC Tarot Card" based on the attached image.
 
-**The Card: ${cardName}**
+**The Card: ${cardName.toUpperCase()}**
 
-**1. The Concept:**
-Transform the subject into the central figure of the "${cardName}" Tarot card. 
-The aesthetic is "Cyber-Occult meets Pastel Kawaii." 
+**1. REFERENCE INSTRUCTION (MAXIMUM IDENTITY PRESERVATION):**
+- **PRESERVE LIKENESS:** The subject's face, features, and distinct physical characteristics MUST be near-identical to the photo.
+- **POSE FIDELITY:** Retain the subject's exact pose and silhouette from the original image. Do NOT redraw them in a new position or dramatically different body type.
+- **STYLIZATION AS SURFACE:** Apply the "MEOWACC" art style as a surface/material treatment: porcelain-smooth skin, high-gloss hair, and airbrushed "Dreamy Bloom" lighting.
 
-**2. Visual Style (The Card):**
-- **Border:** Ornate, gold-foiled frame with intricate star patterns, moons, and subtle cat-ear geometry at the corners.
-- **Background:** Dreamy, cosmic gradients (Lavender, Deep Blue, Soft Pink). Floating celestial bodies like glowing crescent moons and shimmering stars.
-- **Composition:** A vertical, centered "Saint-like" composition. Use a glowing "halo" behind the subject's head made of neon light or digital sparkles.
+**2. The Tarot Archetype (${cardName}):**
+- **Thematic Integration:** Instead of changing the person, dress the subject in a high-fashion "MEOWACC" version of the card's traditional attire *while keeping their original pose*.
+- **Iconic Symbols:** Surround the subject with the central symbols of the **${cardName}** reimagined as Kawaii-Tech artifacts:
+    - **Magical Tools:** Render swords as glowing crystal blades, wands as iridescent star-scepters, and cups/pentacles as floating translucent 3D icons.
+    - **Environment:** Use the background and floating elements to convey the card's meaning (e.g., pillars for High Priestess, a garden for The Empress, a sun for The Sun).
+- **Scale:** These symbols should be pronounced and beautifully integrated into the composition, framing the subject.
 
-**3. Subject Stylization:**
-- Render the subject in the high-gloss MEOWACC style (smooth, 3D-like, bubbly).
-- Dress them in flowing, mystical Y2K-inspired robes or futuristic digital accessories that match the theme of ${cardName}.
-- Incorporate the traditional symbolism of the card but "cute-ified" (e.g., if it's "The Magician," have them wielding a glowing star-wand and a floating cup/sword/pentacle/wand).
+**3. Visual Style & Palette:**
+- **Aura:** Add a sophisticated "Digital Halo" or geometric neon ring behind the subject's head/torso to elevate them to a divine status.
+- **Palette:** A mix of Deep Galactic Purples and Icy Blues blended with signature MEOWACC Champagne Pink and Cream.
+- **Lighting:** Intense rim lighting that outlines the subject, making them "pop" as a legendary figure.
 
-**4. Typography:**
-- At the very bottom, place the title "${cardName.toUpperCase()}" in an elegant, thin serif font with a soft neon glow.
+**4. Card Format:**
+- **Border:** A professional, thick tarot border with "Rose Gold Foil" texture and subtle abstract cat-ear geometry at the corners.
+- **Typography:** The title "${cardName.toUpperCase()}" clearly written at the bottom in an elegant serif font with a soft neon glow.
 
-**5. Finishing:**
-- High contrast, soft "dreamy bloom" effect.
-- The overall vibe should be magical, high-fashion, and slightly mysterious, but strictly within the pastel MEOWACC palette.
-
-**Output:** A vertical, high-fidelity digital illustration of the tarot card.
+**Goal:** A powerful, mystical illustration where the subject is clearly themselves, but reimagined as a central figure in a high-fashion futuristic mythos.
 `;
