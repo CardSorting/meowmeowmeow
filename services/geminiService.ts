@@ -6,6 +6,8 @@ import {
   MEOWACC_SPORTS_PROMPT, 
   MEOWACC_POSTER_PROMPT,
   MEOWACC_ENSEMBLE_PROMPT,
+  MEOWACC_COMIC_PROMPT,
+  MEOWACC_TAROT_PROMPT,
   generatePokerPrompt 
 } from "./prompts";
 
@@ -13,7 +15,7 @@ export const generateMeowaccImage = async (
   base64Image: string, 
   mimeType: string = 'image/jpeg', 
   mode: GenerationMode = 'standard',
-  pokerCardDetails?: PokerCard
+  extraData?: any
 ): Promise<string> => {
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
@@ -31,8 +33,12 @@ export const generateMeowaccImage = async (
       selectedPrompt = MEOWACC_POSTER_PROMPT;
     } else if (mode === 'ensemble') {
       selectedPrompt = MEOWACC_ENSEMBLE_PROMPT;
-    } else if (mode === 'poker' && pokerCardDetails) {
-      selectedPrompt = generatePokerPrompt(pokerCardDetails);
+    } else if (mode === 'comic') {
+      selectedPrompt = MEOWACC_COMIC_PROMPT;
+    } else if (mode === 'tarot') {
+      selectedPrompt = MEOWACC_TAROT_PROMPT(extraData as string);
+    } else if ((mode === 'poker' || mode === 'poker_single') && extraData) {
+      selectedPrompt = generatePokerPrompt(extraData as PokerCard);
     }
 
     const response = await ai.models.generateContent({

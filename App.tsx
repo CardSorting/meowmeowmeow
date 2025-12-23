@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon, Award, Users } from 'lucide-react';
+import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon, Award, Users, Layout, Moon, Play } from 'lucide-react';
 import { ImageUpload } from './components/ImageUpload';
 import { ResultView } from './components/ResultView';
 import { PokerResultView } from './components/PokerResultView';
@@ -9,6 +9,13 @@ import { generateMeowaccImage } from './services/geminiService';
 import { fileToBase64 } from './utils/imageUtils';
 import { generateFullDeck } from './utils/pokerUtils';
 import { AppState, GeneratedImage, GenerationMode, PokerCard, GeneratedPokerCard } from './types';
+
+const TAROT_CARDS = [
+  "The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor", 
+  "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit", 
+  "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance", 
+  "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World"
+];
 
 function App() {
   const [appState, setAppState] = useState<AppState>(AppState.IDLE);
@@ -28,22 +35,13 @@ function App() {
   
   const shouldStopRef = useRef(false);
 
-  // Queue Processor for Poker
+  // Queue Processor for Poker Full Deck
   useEffect(() => {
     const processQueue = async () => {
-      // Constraints:
-      // 1. Must be in Poker mode
-      // 2. Queue must have items
-      // 3. Max concurrency of 3 (to avoid rate limits but keep it fast)
-      // 4. Should not be stopped
       if (mode !== 'poker' || pokerQueue.length === 0 || activeRequests >= 3 || shouldStopRef.current || !baseImageForPoker) {
-        if (pokerQueue.length === 0 && activeRequests === 0 && appState === AppState.POKER_GENERATING) {
-           // All done
-        }
         return;
       }
 
-      // Pop card from queue
       const cardToProcess = pokerQueue[0];
       const newQueue = pokerQueue.slice(1);
       
@@ -65,7 +63,6 @@ function App() {
 
       } catch (err) {
         console.error(`Failed to generate ${cardToProcess.id}`, err);
-        // Optional: Add back to queue or just skip? We'll skip for now to prevent infinite loops.
       } finally {
         setActiveRequests(prev => prev - 1);
       }
@@ -81,7 +78,7 @@ function App() {
       const base64 = await fileToBase64(file);
 
       if (mode === 'poker') {
-        // Initialize Poker Mode
+        // Initialize Full Poker Deck Mode
         const fullDeck = generateFullDeck();
         setTotalPokerCards(fullDeck.length);
         setPokerQueue(fullDeck);
@@ -90,14 +87,18 @@ function App() {
         shouldStopRef.current = false;
         setAppState(AppState.POKER_GENERATING);
       } else {
-        // Standard, Card, and Sports Processing
         setAppState(AppState.LOADING);
-        
-        // Create preview of original
         const originalUrl = URL.createObjectURL(file);
         
-        // Call API
-        const generatedBase64 = await generateMeowaccImage(base64, file.type, mode);
+        let extraData: any = null;
+        if (mode === 'poker_single') {
+          const deck = generateFullDeck();
+          extraData = deck[Math.floor(Math.random() * deck.length)];
+        } else if (mode === 'tarot') {
+          extraData = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)];
+        }
+
+        const generatedBase64 = await generateMeowaccImage(base64, file.type, mode, extraData);
         
         setSingleResult({
           originalUrl,
@@ -116,8 +117,7 @@ function App() {
 
   const stopPokerGeneration = () => {
     shouldStopRef.current = true;
-    setPokerQueue([]); // Clear pending
-    // We stay in POKER_GENERATING state but the queue is empty, so user can see partial results
+    setPokerQueue([]);
   };
 
   const resetApp = () => {
@@ -137,7 +137,10 @@ function App() {
       case 'sports': return 'Drafting Rookie MVP...';
       case 'poster': return 'Designing Senior Poster...';
       case 'ensemble': return 'Assembling the Squad...';
-      case 'poker': return 'Shuffling Deck...';
+      case 'comic': return 'Inking Comic Panels...';
+      case 'tarot': return 'Consulting the Arcana...';
+      case 'poker_single': return 'Dealing your Card...';
+      case 'poker': return 'Shuffling Full Deck...';
       default: return 'Creating Digital Art...';
     }
   };
@@ -148,26 +151,34 @@ function App() {
       case 'sports': return 'Applying jersey, sweatbands, and winning spirit...';
       case 'poster': return 'Adding dramatic spotlights and senior text...';
       case 'ensemble': return 'Cloning your subject into a heroic power pyramid...';
-      case 'poker': return 'Dealing the cards...';
+      case 'comic': return 'Mixing 2D lines with 3D renders for a unique story...';
+      case 'tarot': return 'Reading your destiny in pastel and gold...';
+      case 'poker_single': return 'Assigning a random suit and rank...';
+      case 'poker': return 'Processing 52 cards... this will take a while!';
       default: return 'Redrawing your image with maximum neko energy.';
     }
   };
 
   const getFeatureTitle = () => {
     if (mode === 'card') return 'RPG Stats';
-    if (mode === 'poker') return 'Full Deck';
+    if (mode === 'poker' || mode === 'poker_single') return 'Poker Suit';
     if (mode === 'sports') return 'MVP Status';
     if (mode === 'poster') return 'Senior Night';
     if (mode === 'ensemble') return 'Hero Montage';
+    if (mode === 'comic') return 'Comic Strip';
+    if (mode === 'tarot') return 'Daily Arcana';
     return 'Neko Charm';
   };
 
   const getFeatureDesc = () => {
     if (mode === 'card') return 'Auto-generated abilities & HP.';
-    if (mode === 'poker') return 'Generates 52 unique playing cards.';
+    if (mode === 'poker') return 'Full 52-card collection.';
+    if (mode === 'poker_single') return 'One random playing card.';
     if (mode === 'sports') return 'Team jerseys & athletic poses.';
     if (mode === 'poster') return 'Dramatic lighting & varsity text.';
     if (mode === 'ensemble') return 'Epic multi-pose composition.';
+    if (mode === 'comic') return 'Mixed 2D/3D action sequences.';
+    if (mode === 'tarot') return 'Random Major Arcana reading.';
     return 'Subtle cat ears & whimsy.';
   };
 
@@ -175,7 +186,7 @@ function App() {
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 relative overflow-hidden font-sans text-meow-text selection:bg-pink-200 selection:text-pink-600">
       <Sparkles />
 
-      <main className="container mx-auto px-4 py-8 md:py-16 relative z-10 max-w-5xl">
+      <main className="container mx-auto px-4 py-8 md:py-16 relative z-10 max-w-6xl">
         
         {/* Header */}
         <div className="text-center mb-10 relative">
@@ -197,7 +208,7 @@ function App() {
         {/* Tab Selection */}
         {appState === AppState.IDLE && (
           <div className="flex justify-center mb-8">
-            <div className="bg-white/60 p-1.5 rounded-full flex gap-1 shadow-sm backdrop-blur-sm border border-white/50 overflow-x-auto max-w-full">
+            <div className="bg-white/60 p-1.5 rounded-full flex gap-1 shadow-sm backdrop-blur-sm border border-white/50 overflow-x-auto max-w-full no-scrollbar pb-2">
               <button
                 onClick={() => setMode('standard')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
@@ -254,6 +265,39 @@ function App() {
                 <span>Ensemble</span>
               </button>
               <button
+                onClick={() => setMode('comic')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'comic' 
+                    ? 'bg-gradient-to-r from-emerald-300 to-teal-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Layout size={18} />
+                <span>Comic Strip</span>
+              </button>
+              <button
+                onClick={() => setMode('tarot')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'tarot' 
+                    ? 'bg-gradient-to-r from-indigo-300 to-purple-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Moon size={18} />
+                <span>Tarot Card</span>
+              </button>
+              <button
+                onClick={() => setMode('poker_single')}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
+                  mode === 'poker_single' 
+                    ? 'bg-gradient-to-r from-blue-300 to-cyan-300 text-white shadow-md' 
+                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
+                }`}
+              >
+                <Play size={18} />
+                <span>Solo Poker</span>
+              </button>
+              <button
                 onClick={() => setMode('poker')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
                   mode === 'poker' 
@@ -274,9 +318,9 @@ function App() {
           
           <div className="glass-panel rounded-[3rem] p-8 md:p-12 shadow-xl shadow-purple-100/50 relative overflow-hidden transition-all duration-500">
             
-            {/* Loading State Overlay (Standard Only) */}
+            {/* Loading State Overlay */}
             {appState === AppState.LOADING && (
-              <div className="absolute inset-0 z-50 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center">
+              <div className="absolute inset-0 z-50 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center animate-fade-in">
                 <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-200 to-blue-200 flex items-center justify-center mb-6 animate-spin-slow">
                    <Loader2 className="w-12 h-12 text-white animate-spin" />
                 </div>
@@ -291,7 +335,7 @@ function App() {
 
             {/* Error State */}
             {appState === AppState.ERROR && (
-              <div className="text-center py-10">
+              <div className="text-center py-10 animate-fade-in">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 text-red-400 mb-4">
                   <Info size={32} />
                 </div>

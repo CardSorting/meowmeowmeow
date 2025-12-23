@@ -12,7 +12,7 @@ export enum AppState {
   POKER_GENERATING = 'POKER_GENERATING' // Special state for the long process
 }
 
-export type GenerationMode = 'standard' | 'card' | 'poker' | 'sports' | 'poster' | 'ensemble';
+export type GenerationMode = 'standard' | 'card' | 'poker' | 'poker_single' | 'sports' | 'poster' | 'ensemble' | 'comic' | 'tarot';
 
 export interface PokerCard {
   suit: 'Hearts' | 'Diamonds' | 'Clubs' | 'Spades';
