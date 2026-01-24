@@ -47,7 +47,7 @@ export const generateMeowaccImage = async (
       selectedPrompt = MEOWACC_TAROT_PROMPT(extraData as string);
     } else if (mode === 'meowd') {
       selectedPrompt = MEOWACC_MEOWD_PROMPT;
-    } else if ((mode === 'poker' || mode === 'poker_single') && extraData) {
+    } else if (mode === 'poker_single' && extraData) {
       selectedPrompt = generatePokerPrompt(extraData as PokerCard);
     }
 

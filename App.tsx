@@ -1,15 +1,14 @@
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Cat, Wand2, Loader2, Info, IdCard, Grip, Trophy, Sparkles as SparklesIcon, Award, Users, Layout, Moon, Play, MessageSquareQuote, Zap, Gem } from 'lucide-react';
+import React, { useState } from 'react';
+import { Cat, Wand2, Loader2, Info, IdCard, Trophy, Sparkles as SparklesIcon, Award, Users, Layout, Moon, Play, MessageSquareQuote, Zap, Gem } from 'lucide-react';
 import { ImageUpload } from './components/ImageUpload';
 import { ResultView } from './components/ResultView';
-import { PokerResultView } from './components/PokerResultView';
 import { Sparkles } from './components/Sparkles';
 import { CatDecoration } from './components/CatDecoration';
 import { generateMeowaccImage } from './services/geminiService';
 import { fileToBase64 } from './utils/imageUtils';
 import { generateFullDeck } from './utils/pokerUtils';
-import { AppState, GeneratedImage, GenerationMode, PokerCard, GeneratedPokerCard } from './types';
+import { AppState, GeneratedImage, GenerationMode } from './types';
 
 const TAROT_CARDS = [
   "The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor", 
@@ -24,90 +23,33 @@ function App() {
   // Single Image State
   const [singleResult, setSingleResult] = useState<GeneratedImage | null>(null);
   
-  // Poker State (Queue & Buffer)
-  const [pokerQueue, setPokerQueue] = useState<PokerCard[]>([]);
-  const [pokerResults, setPokerResults] = useState<GeneratedPokerCard[]>([]);
-  const [totalPokerCards, setTotalPokerCards] = useState(0);
-  const [baseImageForPoker, setBaseImageForPoker] = useState<{data: string, type: string} | null>(null);
-  const [activeRequests, setActiveRequests] = useState(0);
-  
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<GenerationMode>('standard');
   
-  const shouldStopRef = useRef(false);
-
-  // Queue Processor for Poker Full Deck
-  useEffect(() => {
-    const processQueue = async () => {
-      if (mode !== 'poker' || pokerQueue.length === 0 || activeRequests >= 3 || shouldStopRef.current || !baseImageForPoker) {
-        return;
-      }
-
-      const cardToProcess = pokerQueue[0];
-      const newQueue = pokerQueue.slice(1);
-      
-      setPokerQueue(newQueue);
-      setActiveRequests(prev => prev + 1);
-
-      try {
-        const generatedBase64 = await generateMeowaccImage(
-          baseImageForPoker.data, 
-          baseImageForPoker.type, 
-          'poker',
-          cardToProcess
-        );
-
-        setPokerResults(prev => [...prev, {
-          ...cardToProcess,
-          imageUrl: generatedBase64
-        }]);
-
-      } catch (err) {
-        console.error(`Failed to generate ${cardToProcess.id}`, err);
-      } finally {
-        setActiveRequests(prev => prev - 1);
-      }
-    };
-
-    processQueue();
-  }, [pokerQueue, activeRequests, mode, appState, baseImageForPoker]);
-
-
   const handleImageSelect = async (file: File) => {
     try {
       setError(null);
       const base64 = await fileToBase64(file);
 
-      if (mode === 'poker') {
-        // Initialize Full Poker Deck Mode
-        const fullDeck = generateFullDeck();
-        setTotalPokerCards(fullDeck.length);
-        setPokerQueue(fullDeck);
-        setPokerResults([]);
-        setBaseImageForPoker({ data: base64, type: file.type });
-        shouldStopRef.current = false;
-        setAppState(AppState.POKER_GENERATING);
-      } else {
-        setAppState(AppState.LOADING);
-        const originalUrl = URL.createObjectURL(file);
-        
-        let extraData: any = null;
-        if (mode === 'poker_single') {
-          const deck = generateFullDeck();
-          extraData = deck[Math.floor(Math.random() * deck.length)];
-        } else if (mode === 'tarot') {
-          extraData = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)];
-        }
-
-        const generatedBase64 = await generateMeowaccImage(base64, file.type, mode, extraData);
-        
-        setSingleResult({
-          originalUrl,
-          generatedUrl: generatedBase64,
-          timestamp: Date.now()
-        });
-        setAppState(AppState.SUCCESS);
+      setAppState(AppState.LOADING);
+      const originalUrl = URL.createObjectURL(file);
+      
+      let extraData: any = null;
+      if (mode === 'poker_single') {
+        const deck = generateFullDeck();
+        extraData = deck[Math.floor(Math.random() * deck.length)];
+      } else if (mode === 'tarot') {
+        extraData = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)];
       }
+
+      const generatedBase64 = await generateMeowaccImage(base64, file.type, mode, extraData);
+      
+      setSingleResult({
+        originalUrl,
+        generatedUrl: generatedBase64,
+        timestamp: Date.now()
+      });
+      setAppState(AppState.SUCCESS);
 
     } catch (err: any) {
       console.error(err);
@@ -116,20 +58,10 @@ function App() {
     }
   };
 
-  const stopPokerGeneration = () => {
-    shouldStopRef.current = true;
-    setPokerQueue([]);
-  };
-
   const resetApp = () => {
     setAppState(AppState.IDLE);
     setSingleResult(null);
-    setPokerResults([]);
-    setPokerQueue([]);
-    setBaseImageForPoker(null);
     setError(null);
-    setActiveRequests(0);
-    shouldStopRef.current = false;
   };
 
   const getLoadingTitle = () => {
@@ -144,7 +76,6 @@ function App() {
       case 'tarot': return 'Consulting the Arcana...';
       case 'meowd': return 'Starting the Invasion...';
       case 'poker_single': return 'Dealing your Card...';
-      case 'poker': return 'Shuffling Full Deck...';
       default: return 'Creating Digital Art...';
     }
   };
@@ -161,14 +92,13 @@ function App() {
       case 'tarot': return 'Reading your destiny in pastel and gold...';
       case 'meowd': return 'Turning your furniture into words and everyone into smiles...';
       case 'poker_single': return 'Assigning a random suit and rank...';
-      case 'poker': return 'Processing 52 cards... this will take a while!';
       default: return 'Redrawing your image with maximum neko energy.';
     }
   };
 
   const getFeatureTitle = () => {
     if (mode === 'card') return 'RPG Stats';
-    if (mode === 'poker' || mode === 'poker_single') return 'Poker Suit';
+    if (mode === 'poker_single') return 'Poker Suit';
     if (mode === 'sports') return 'MVP Status';
     if (mode === 'sports_pro') return 'Pro Tier';
     if (mode === 'fifa') return 'Elite Futbol';
@@ -182,7 +112,6 @@ function App() {
 
   const getFeatureDesc = () => {
     if (mode === 'card') return 'Auto-generated abilities & HP.';
-    if (mode === 'poker') return 'Full 52-card collection.';
     if (mode === 'poker_single') return 'One random playing card.';
     if (mode === 'sports') return 'Team jerseys & athletic poses.';
     if (mode === 'sports_pro') return 'Premium frame-breaking depth.';
@@ -343,17 +272,6 @@ function App() {
                 <Play size={18} />
                 <span>Solo Poker</span>
               </button>
-              <button
-                onClick={() => setMode('poker')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold transition-all duration-300 whitespace-nowrap ${
-                  mode === 'poker' 
-                    ? 'bg-gradient-to-r from-blue-300 to-indigo-300 text-white shadow-md' 
-                    : 'text-meow-text/60 hover:bg-white/50 hover:text-meow-text'
-                }`}
-              >
-                <Grip size={18} />
-                <span>Poker Set</span>
-              </button>
             </div>
           </div>
         )}
@@ -427,19 +345,8 @@ function App() {
               </div>
             )}
 
-            {appState === AppState.SUCCESS && singleResult && mode !== 'poker' && (
+            {appState === AppState.SUCCESS && singleResult && (
               <ResultView result={singleResult} onReset={resetApp} />
-            )}
-
-            {appState === AppState.POKER_GENERATING && (
-              <PokerResultView 
-                results={pokerResults} 
-                queueLength={pokerQueue.length}
-                totalCards={totalPokerCards}
-                isGenerating={pokerQueue.length > 0 && !shouldStopRef.current}
-                onStop={stopPokerGeneration}
-                onReset={resetApp}
-              />
             )}
 
           </div>

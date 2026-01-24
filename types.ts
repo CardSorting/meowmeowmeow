@@ -9,11 +9,10 @@ export enum AppState {
   IDLE = 'IDLE',
   LOADING = 'LOADING',
   SUCCESS = 'SUCCESS',
-  ERROR = 'ERROR',
-  POKER_GENERATING = 'POKER_GENERATING' // Special state for the long process
+  ERROR = 'ERROR'
 }
 
-export type GenerationMode = 'standard' | 'card' | 'poker' | 'poker_single' | 'sports' | 'sports_pro' | 'fifa' | 'poster' | 'ensemble' | 'comic' | 'tarot' | 'meowd';
+export type GenerationMode = 'standard' | 'card' | 'poker_single' | 'sports' | 'sports_pro' | 'fifa' | 'poster' | 'ensemble' | 'comic' | 'tarot' | 'meowd';
 
 export interface PokerCard {
   suit: 'Hearts' | 'Diamonds' | 'Clubs' | 'Spades';
